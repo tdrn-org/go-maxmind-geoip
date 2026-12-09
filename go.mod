@@ -7,7 +7,7 @@ toolchain go1.27.1
 tool github.com/tdrn-org/go-oapi-tools/cmd/generate
 
 require (
-	github.com/oapi-codegen/runtime v1.9.1
+	github.com/oapi-codegen/runtime v1.10.0
 	github.com/stretchr/testify v1.12.1
 )
 
