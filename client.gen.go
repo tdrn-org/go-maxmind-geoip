@@ -97,7 +97,7 @@ func newClient(apiURL *url.URL, options ...ClientOption) (*Client, error) {
 	return client, nil
 }
 
-// See [api.GetCityWithResponse]
+// See [api.ClientWithResponsesInterface.GetCityWithResponse]
 func (client *Client) GetCity(ctx context.Context, ipAddress api.IPAddress, params *api.GetCityParams, reqEditors ...api.RequestEditorFn) (*api.GetCityResponse, error) {
 	retry := true
 	for {
@@ -113,11 +113,11 @@ func (client *Client) GetCity(ctx context.Context, ipAddress api.IPAddress, para
 		if err != nil {
 			return nil, err
 		}
-		return response, err
+		return response, nil
 	}
 }
 
-// See [api.GetCountryWithResponse]
+// See [api.ClientWithResponsesInterface.GetCountryWithResponse]
 func (client *Client) GetCountry(ctx context.Context, ipAddress api.IPAddress, params *api.GetCountryParams, reqEditors ...api.RequestEditorFn) (*api.GetCountryResponse, error) {
 	retry := true
 	for {
@@ -133,11 +133,11 @@ func (client *Client) GetCountry(ctx context.Context, ipAddress api.IPAddress, p
 		if err != nil {
 			return nil, err
 		}
-		return response, err
+		return response, nil
 	}
 }
 
-// See [api.GetInsightsWithResponse]
+// See [api.ClientWithResponsesInterface.GetInsightsWithResponse]
 func (client *Client) GetInsights(ctx context.Context, ipAddress api.IPAddress, params *api.GetInsightsParams, reqEditors ...api.RequestEditorFn) (*api.GetInsightsResponse, error) {
 	retry := true
 	for {
@@ -153,7 +153,7 @@ func (client *Client) GetInsights(ctx context.Context, ipAddress api.IPAddress, 
 		if err != nil {
 			return nil, err
 		}
-		return response, err
+		return response, nil
 	}
 }
 
