@@ -14,15 +14,6 @@ import (
 	"github.com/tdrn-org/go-maxmind-geoip/api"
 )
 
-// APIError wraps API specific error codes.
-type APIError struct {
-	// Status contains the HTTP status code.
-	Status int
-	// Code contains the API response code as listed under https://dev.maxmind.com/geoip/docs/web-services/responses/#errors
-	// or the HTTP status code text for API errors without a defined code.
-	Code string
-}
-
 const (
 	// CodeIPAddressInvalid - See https://dev.maxmind.com/geoip/docs/web-services/responses/#errors
 	CodeIPAddressInvalid string = "IP_ADDRESS_INVALID"
@@ -55,8 +46,17 @@ const (
 	CodeIPAddressNotFound string = "IP_ADDRESS_NOT_FOUND"
 )
 
+// APIError wraps API specific error codes.
+type APIError struct {
+	// Status contains the HTTP status code.
+	Status int
+	// Code contains the API response code as listed under https://dev.maxmind.com/geoip/docs/web-services/responses/#errors
+	// or the HTTP status code text for API errors without a defined code.
+	Code string
+}
+
 func newAPIError(status int, code string) error {
-	return &APIError{Code: code}
+	return &APIError{Status: status, Code: code}
 }
 
 func (e *APIError) Error() string {
