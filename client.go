@@ -16,7 +16,10 @@ import (
 
 // APIError wraps API specific error codes.
 type APIError struct {
+	// Status contains the HTTP status code.
+	Status int
 	// Code contains the API response code as listed under https://dev.maxmind.com/geoip/docs/web-services/responses/#errors
+	// or the HTTP status code text for API errors without a defined code.
 	Code string
 }
 
@@ -52,7 +55,7 @@ const (
 	CodeIPAddressNotFound string = "IP_ADDRESS_NOT_FOUND"
 )
 
-func newAPIError(code string) error {
+func newAPIError(status int, code string) error {
 	return &APIError{Code: code}
 }
 
@@ -98,11 +101,15 @@ func checkAPIResponseHandler(httpResponse *http.Response, response any) (bool, e
 	switch response := response.(type) {
 	case *api.GetCityResponse:
 		if response.ApplicationvndMaxmindComErrorJSON400 != nil {
-			return false, newAPIError(response.ApplicationvndMaxmindComErrorJSON400.Code)
+			return false, newAPIError(httpResponse.StatusCode, response.ApplicationvndMaxmindComErrorJSON400.Code)
 		}
 	case *api.GetCountryResponse:
 		if response.ApplicationvndMaxmindComErrorJSON400 != nil {
-			return false, newAPIError(response.ApplicationvndMaxmindComErrorJSON400.Code)
+			return false, newAPIError(httpResponse.StatusCode, response.ApplicationvndMaxmindComErrorJSON400.Code)
+		}
+	default:
+		if httpResponse.StatusCode == http.StatusTooManyRequests {
+			return false, newAPIError(httpResponse.StatusCode, http.StatusText(httpResponse.StatusCode))
 		}
 	}
 	return false, APIFailure(4, httpResponse.Status)
