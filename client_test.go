@@ -23,14 +23,20 @@ func TestGetCity(t *testing.T) {
 	client := newClient(t)
 	response, err := client.GetCity(t.Context(), api.IPAddress("8.8.8.8"), &api.GetCityParams{})
 	require.NoError(t, err)
-	_ = response
+	require.NotNil(t, response)
+	response, err = client.GetCity(t.Context(), api.IPAddress("192.0.2.1"), &api.GetCityParams{})
+	require.Equal(t, maxmindgeoip.CodeIPAddressReserved, err.Error())
+	require.Nil(t, response)
 }
 
 func TestGetCountry(t *testing.T) {
 	client := newClient(t)
 	response, err := client.GetCountry(t.Context(), api.IPAddress("8.8.8.8"), &api.GetCountryParams{})
 	require.NoError(t, err)
-	_ = response
+	require.NotNil(t, response)
+	response, err = client.GetCountry(t.Context(), api.IPAddress("192.0.2.1"), &api.GetCountryParams{})
+	require.Equal(t, maxmindgeoip.CodeIPAddressReserved, err.Error())
+	require.Nil(t, response)
 }
 
 func newClient(t *testing.T) *maxmindgeoip.Client {
